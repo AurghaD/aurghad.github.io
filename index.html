@@ -1,139 +1,86 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aurgha Dhar</title>
-<meta name="description" content="Engineering portfolio of Aurgha Dhar, first-year mechanical engineering student at McMaster University: robotic gripper, VEX drivetrains, train tracking and code.">
-<meta property="og:title" content="Aurgha Dhar, engineering portfolio">
-<meta property="og:description" content="Robotic gripper, VEX drivetrains, train tracking and code projects.">
-<meta property="og:type" content="website">
+<meta name="description" content="Aurgha Dhar, first-year mechanical engineering student at McMaster University. Projects in robotics, CAD and code.">
+<meta property="og:title" content="Aurgha Dhar"><meta property="og:description" content="Mechanical engineering student at McMaster University. Projects in robotics, CAD and code."><meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&display=swap">
 <style>
-/* Claw colours lead: yellow finger, blue finger, bare steel. Yellow field on top, white sheets, blue to close. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#16181b,#eceef0);--soft:light-dark(#50565d,#adb4bb);--line:light-dark(#d5d9dd,#363b41);--steel:light-dark(#eceef0,#1f2327);--y:#f6bd2b;--b:#1c56b0;--link:light-dark(#1c56b0,#8db8ff);--k:#16181b}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17191b);--ink:light-dark(#1b1d1f,#e6e8ea);--soft:light-dark(#5c6268,#a5acb2);--line:light-dark(#d9dcdf,#373b3f);--link:light-dark(#1c56b0,#8db8ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.015em}
-h2{font-size:clamp(30px,4.4vw,50px)}h3{font-size:20px;line-height:1.2;letter-spacing:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Libre Franklin","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.w{max-width:960px;margin:auto;padding-inline:20px}
+h1,h2,h3{font-weight:600;line-height:1.25;margin:0}h1{font-size:32px;margin-bottom:14px}h2{font-size:25px}h3{font-size:18px}
 p{margin:0 0 14px;max-width:66ch}a{color:var(--link);text-underline-offset:3px}
-ul{margin:0;padding-left:20px}li{margin:4px 0}
-img,video{display:block;width:100%;height:auto}figure{margin:0}figcaption{font-size:14px;line-height:1.4;color:var(--soft);padding-top:8px}
-.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
-:focus-visible{outline:3px solid var(--b);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
+img,video{display:block;width:100%;height:auto}figure{margin:0}figcaption{font-size:14px;line-height:1.4;color:var(--soft);padding-top:6px}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.top{display:flex;flex-wrap:wrap;gap:2px 22px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
+.top a{color:var(--ink);text-decoration:none;padding-block:8px;font-size:16px}.top a:hover{text-decoration:underline}.top a:first-child{font-weight:600;margin-right:auto}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:28px 56px;align-items:start;padding-block:48px 56px}.intro p:last-child{margin:0}
+.photo{aspect-ratio:4/5;display:grid;place-items:center;background:light-dark(#eceeef,#25282b);color:var(--soft);font-size:15px}
+article,.sec{border-top:1px solid var(--line);padding-block:44px 52px}
+.meta{color:var(--soft);font-size:15px;margin:4px 0 20px}
+.row{display:grid;gap:20px;align-items:start;margin-top:24px}.r2{grid-template-columns:repeat(2,minmax(0,1fr))}.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cad img{background:#fff}:root .cad{--b:1px solid var(--line)}.cad img{border:var(--b)}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px 48px;align-items:start}
+.view label{display:flex;align-items:center;gap:12px;font-size:15px}.view input{flex:1;height:44px;accent-color:var(--link)}
+.eq{overflow-x:auto;padding:4px 0 14px}.eq math{display:inline-block}
+dl{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px 24px;margin:20px 0 0}dt{color:var(--soft)}dd{margin:0}
+@media(max-width:700px){.intro,.side,.r2{grid-template-columns:minmax(0,1fr)}.photo{width:200px;order:-1}.r3{grid-template-columns:repeat(2,minmax(0,1fr))}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:14px}}
+</style></head><body><div class="w">
+<nav class="top" aria-label="Main"><a href="#about" aria-label="Top of page"><svg viewBox="8 7 48 50" width="32" height="33" style="display:block" aria-hidden="true"><path d="M27.5 8H32v14L20.500 56H9z" fill="currentColor"/><path d="M36.500 8H32v14L43.500 56H55z" fill="#2f6fd0"/><circle cx="32" cy="45" r="6.500" fill="#d63e28"/></svg></a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 
-<style>
-.hero{background:var(--y);color:var(--k)}.hero a{color:var(--k)}
-.hero nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding-block:14px;font-weight:600;font-size:16px}
-.hero nav svg{display:block;width:44px;height:44px;margin:0 6px 0 -8px}
-.hero nav a{text-decoration:none;padding-block:9px}.hero nav a:hover{text-decoration:underline}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 56px;align-items:center;padding-block:clamp(14px,2.5vw,36px) clamp(32px,5vw,64px)}
-.hero h1{font-size:clamp(44px,7.4vw,92px);font-weight:900;line-height:.94;letter-spacing:-.03em;margin-bottom:22px}
-.hero .say p{font-size:clamp(17px,1.55vw,19px);line-height:1.5;max-width:56ch}.hero .say p.big{font-size:clamp(20px,2.1vw,25px);line-height:1.35;font-weight:600;max-width:36ch}
-.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.go a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--k);color:#fff!important;font-weight:700;text-decoration:none}.go a+a{background:none;color:var(--k)!important;box-shadow:inset 0 0 0 2px var(--k)}.go a:hover{background:var(--b);color:#fff!important;box-shadow:none}
-.hero figure img{max-height:600px;object-fit:contain}.hero figcaption{color:var(--k);text-align:center}
-.facts{background:var(--k);color:#fff}.facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 32px;margin:0 auto;padding-block:24px}.facts dt{font-size:14px;color:#b9bfc6}.facts dd{margin:2px 0 0;font-weight:600;line-height:1.35}
-@media(max-width:760px){.hero .top{grid-template-columns:minmax(0,1fr)}.facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}.hero figure img{max-height:420px}}
-</style>
-<header class="hero" id="about"><div class="in">
-<nav aria-label="Sections"><a href="#about" aria-label="Aurgha Dhar, top of page" style="padding:0"><svg viewBox="8 7 48 50" aria-hidden="true"><path d="M27.5 8H32v14L20.500 56H9z" fill="#16181b"/><path d="M36.500 8H32v14L43.500 56H55z" fill="#1c56b0"/><circle cx="32" cy="45" r="6.500" fill="#d63e28"/></svg></a><a href="#gripper">Gripper</a><a href="#drivetrains">Drivetrains</a><a href="#trains">Train tracking</a><a href="#code">Code</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-<div class="top"><div class="say"><h1>Hi, I’m Aurgha</h1>
-<p class="big">I’m a first-year mechanical engineering student at McMaster University.</p>
-<p>At Bloor Collegiate in Toronto I spent two years as design lead of our VEX robotics team, turning strategy into drivetrains, intakes and frames that had to survive a competition. I also wrote and taught a beginner Arduino course there.</p>
-<p>The mechanical side is what I like most: modelling a part, making it, and working out why it failed. I still build with Arduino for fun. Away from the workshop, I’ve played tennis for more than ten years and I’ve coached kids at two clubs.</p>
-<div class="go"><a href="#gripper">See my projects</a><a href="#contact">Contact me</a></div></div>
-<figure><img src="img/gripper-exploded.webp" width="798" height="771" alt="Exploded view of the gripper: screws, spacers, two fingers with racks, pinion gear and mounting plate"><figcaption>My latest project: our 1P13 gripper, taken apart</figcaption></figure></div></div>
-<div class="facts"><dl class="in"><div><dt>Studying</dt><dd>Mechanical engineering, McMaster, class of 2031</dd></div><div><dt>CAD</dt><dd>Inventor, Onshape, Fusion 360</dd></div><div><dt>Making</dt><dd>3D printing, hand tools, Arduino</dd></div><div><dt>Code</dt><dd>Python, C, C++, Java</dd></div></dl></div>
-</header>
+<header class="intro" id="about"><div><h1>Aurgha Dhar</h1>
+<p>I’m a first-year mechanical engineering student at McMaster University in Hamilton.</p>
+<p>Before McMaster I went to Bloor Collegiate in Toronto. I was design lead of the VEX robotics team there for two years, and I taught beginners at the Arduino club.</p>
+<p>I like the mechanical side of engineering most, especially CAD and building prototypes. I also do Arduino projects for fun. Outside of school I play tennis, and I taught it for the last two summers.</p>
+<p><a href="mailto:dhar.aurgha@gmail.com">dhar.aurgha@gmail.com</a><br><a href="https://www.linkedin.com/in/aurgha-dhar">LinkedIn</a></p></div>
+<!-- To add the photo: upload it to img/ as me.jpg and replace the next line with
+     <img src="img/me.jpg" alt="Aurgha Dhar" style="aspect-ratio:4/5;object-fit:cover"> -->
+<div class="photo">Photo coming soon</div></header>
 
-<main>
-<style>
-section{padding-block:clamp(48px,7vw,96px)}
-.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 48px;align-items:end;margin-bottom:36px}.head p{margin:0}
-.meta{font-size:15px;color:var(--soft);margin:12px 0 0}
-.grip{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px;align-items:start}.view{background:#dfe3e7;color:#16181b}.view>div{position:relative;padding:20px 20px 0}.view img{width:100%;max-height:640px;object-fit:contain}
-.view label{display:flex;align-items:center;gap:14px;padding:6px 20px 14px;font-weight:600;font-size:15px}.view input{flex:1;height:44px;accent-color:#1c56b0}
-.steps{list-style:none;padding:0;margin:0}.steps li{border-top:1px solid var(--line);margin:0;padding:18px 0}.steps li:last-child{border-bottom:1px solid var(--line)}.steps p{margin:6px 0 0}
-.det{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:center;margin-top:clamp(36px,5vw,64px)}.det h3{font-size:clamp(23px,2.6vw,31px);line-height:1.1;margin-bottom:14px}
-.side{display:grid;gap:24px;margin-top:28px}.side h3{margin-bottom:8px}
-@media(max-width:760px){.head,.grip,.det{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="gripper"><div class="in">
-<div class="head"><div><h2>Robotic arm gripper</h2><p class="meta">ENGINEER 1P13 team project, McMaster, fall 2026</p></div>
-<p>Our team designed an end effector for a Quanser QArm that packs warehouse orders. One servo had to pick up six very different objects: a sponge, bottle, chess rook, die, witch hat and bowl.</p></div>
-<div class="grip"><figure><div class="view"><div><img id="gv" src="img/gripper-08.webp" width="514" height="873" alt="Our gripper on the robotic arm’s mounting plate, with two fingers driven by a gear between two racks"></div><label for="gs">Open<input id="gs" type="range" min="0" max="23" value="8" aria-label="Open and close the gripper">Closed</label></div><figcaption>Drag to move the jaws. Rendered from our final Inventor assembly, with colours added to tell the parts apart.</figcaption></figure>
-<div><ol class="steps"><li><h3>Spiral disc</h3><p>One of my two concept sketches. Three pins rode in spiral slots, so turning the disc closed them together. It didn’t work when we tested it, so we dropped it.</p></li>
-<li><h3>Geared four-finger claw</h3><p>My other sketch was a geared claw. We took a four-finger version further, then moved on after TA feedback and failed tests.</p></li>
-<li><h3>Sliding-jaw gripper</h3><p>The final design. A 12-tooth gear sits between two racks and pushes them in opposite directions, so both fingers slide straight sideways and stay parallel. A V-groove in each fingertip helps hold round objects.</p></li></ol><div class="side"><div><h3>What I did</h3><ul><li>Sketched two gripper concepts: the geared claw and the spiral disc</li><li>Worked with the team from failed tests to the sliding-jaw design</li><li>Wrote the report sections on both claw designs</li></ul></div>
-<div><h3>How it runs</h3><p>The team’s Python program takes the scanned product list and runs one pick routine per object. Each routine opens the jaws, moves the arm to a set position, closes, then drops the object in the box.</p></div></div>
-</div></div>
-<div class="det"><figure><img src="img/gripper-drive.webp" width="889" height="738" loading="lazy" alt="Close-up of the pinion gear between the two racks, with four red flanged spacers holding them to the plate"></figure><div><h3>Four small spacers keep the fingers straight</h3><p>Each finger is long, so a little slack where it mounts becomes a lot of movement at the tip. Each rack slides on two flanged spacers, shown in red. The shaft guides the slot, and the flange stops the rack tipping away from the plate.</p></div></div>
-</div></section>
+<main id="projects">
+<article id="gripper"><h2>Robotic arm gripper</h2><p class="meta">ENGINEER 1P13 team project, fall 2026. Autodesk Inventor, 3D printing, Python.</p>
+<div class="side"><div>
+<p>Our team had to design a gripper for a Quanser QArm that packs warehouse orders. It had one servo, and it had to handle a sponge, a bottle, a chess rook, a die, a witch hat and a bowl.</p>
+<p>I sketched two concepts. The first was a disc with three spiral slots that pulled three pins inward. We tested it and it didn’t work. The second was a geared claw, which turned into a four-finger version. After feedback from our TA and some failed tests, we dropped that one too and switched to two sliding jaws.</p>
+<p>In the final design, a 12-tooth gear on the servo sits between two racks. When it turns, the racks move in opposite directions, so the jaws slide in or out and stay parallel. Each rack runs on two flanged spacers (red in the pictures) that guide it and hold it flat against the plate. The fingertips have a V-groove for round objects.</p>
+<p>I wrote the report sections on both claw designs. Our Python code reads the scanned product list and runs a separate pick routine for each object.</p></div>
+<figure><div class="view"><img id="gv" src="img/gripper-08.webp" width="514" height="873" alt="The gripper on the arm’s mounting plate, with a gear between two racks and a finger on each rack"><label for="gs">Open<input id="gs" type="range" min="0" max="23" value="8" aria-label="Open and close the gripper">Closed</label></div><figcaption>Rendered from our Inventor assembly. The colours are only there to separate the parts.</figcaption></figure></div>
+<div class="row r2"><figure><img src="img/gripper-drive.webp" width="889" height="738" loading="lazy" alt="Gear between the two racks, held to the plate by four flanged spacers"><figcaption>Gear, racks and spacers</figcaption></figure><figure><img src="img/gripper-exploded.webp" width="798" height="771" loading="lazy" alt="Exploded view of the screws, spacers, fingers, gear and plate"><figcaption>Exploded view</figcaption></figure></div></article>
 
-<style>
-#drivetrains{background:var(--steel)}
-.p{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;align-items:start}.p+.p{margin-top:clamp(56px,8vw,104px)}.p.r{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.p.r .pics{order:2}
-.p h2{font-size:clamp(27px,3.4vw,40px);margin-bottom:14px}.p h3{margin:24px 0 8px}
-.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pics .w{grid-column:1/-1}.pics img,.pics video{background:#fff;object-fit:cover}.pics .sq{aspect-ratio:1/1}
-.res{font-weight:700;font-size:19px;line-height:1.35;border-top:3px solid var(--b);padding-top:12px;margin-top:22px}
-.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;font-size:16px}
-math{font-size:clamp(14px,1.55vw,18px)}.eq{overflow-x:auto;padding:4px 0 10px}
-@media(max-width:860px){.p,.p.r{grid-template-columns:minmax(0,1fr)}.p.r .pics{order:0}}
-</style>
-<section id="drivetrains"><div class="in">
-<article class="p"><div class="pics"><figure class="w"><img src="img/holo-cad.webp" width="849" height="654" alt="Onshape model of the triangular robot with its lift arm"><figcaption>Full robot in Onshape</figcaption></figure>
-<figure><video class="sq" src="img/holo-drive.mp4" poster="img/holo-drive.jpg" muted loop playsinline controls preload="metadata" aria-label="Triangular drivetrain turning on a wood floor"></video><figcaption>The drivetrain running</figcaption></figure><figure><img class="sq" src="img/holo-bench.webp" width="1000" height="1144" loading="lazy" alt="Triangular drivetrain on a desk beside a laptop"><figcaption>On the desk during the build</figcaption></figure></div>
-<div><h2>Triangular holonomic drivetrain</h2><p>My VEX V5 team’s first robot and my first major design. Three omni wheels in a triangle let it drive in any direction and turn at the same time.</p>
-<h3>The control math</h3><p>One matrix links the three motor speeds to the robot’s motion. Inverting it gives the motor speeds for any motion the driver asks for.</p>
+<article id="holonomic"><h2>Triangular holonomic drivetrain</h2><p class="meta">VEX V5, Bloor Collegiate. Onshape, Fusion 360. The robot reached the TDSB finals.</p>
+<p>This was our team’s first ever robot and my first major design project. We wanted it to move in any direction, so I designed a triangular base with an omni wheel on each side, and kept the layout simple so we could repair it quickly at competitions.</p>
+<p>To control it, we used a matrix equation that relates the three motor speeds to the robot’s motion. Inverting the matrix gives the motor speeds for the movement we want. Here φ is each motor’s angle plus a quarter turn and the robot’s heading.</p>
 <div class="eq"><math display="block"><mrow><mo>[</mo><mtable><mtr><mtd><msub><mi>a</mi><mi>x</mi></msub></mtd></mtr><mtr><mtd><msub><mi>a</mi><mi>y</mi></msub></mtd></mtr><mtr><mtd><mi>ω</mi></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mi>cos</mi><msub><mi>φ</mi><mn>1</mn></msub></mtd><mtd><mi>cos</mi><msub><mi>φ</mi><mn>2</mn></msub></mtd><mtd><mi>cos</mi><msub><mi>φ</mi><mn>3</mn></msub></mtd></mtr><mtr><mtd><mi>sin</mi><msub><mi>φ</mi><mn>1</mn></msub></mtd><mtd><mi>sin</mi><msub><mi>φ</mi><mn>2</mn></msub></mtd><mtd><mi>sin</mi><msub><mi>φ</mi><mn>3</mn></msub></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>m</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd><msub><mi>m</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd><msub><mi>m</mi><mn>3</mn></msub></mtd></mtr></mtable><mo>]</mo></mrow></math></div>
-<p style="font-size:15px;color:var(--soft)">Here φ = θ + π/2 + Ω: each motor’s mounting angle θ, a quarter turn, and the robot’s heading Ω.</p>
-<div class="ch"><div><h3>What went wrong</h3><ul><li>Wheels slipped on diagonals and quick turns</li><li>Motors overheated on long runs</li><li>The frame flexed on sharp turns</li></ul></div><div><h3>What changed</h3><ul><li>Cross-bracing to stiffen the chassis</li><li>New wheel spacing for even contact</li><li>Gear ratios that balance speed and torque</li></ul></div></div>
-<p class="res">The robot reached the TDSB VEX V5 finals.</p></div></article>
+<p>At first the wheels slipped on diagonals and quick turns, the motors overheated if they ran too long, and the frame flexed. We added cross-bracing, adjusted the wheel spacing and changed the gear ratios. If I rebuilt it today, I’d add sensors to correct its motion.</p>
+<div class="row r3 cad"><figure><img src="img/holo-cad.webp" width="849" height="654" loading="lazy" alt="CAD model of the triangular robot with its lift arm"><figcaption>The robot in Onshape</figcaption></figure><figure><video src="img/holo-drive.mp4" poster="img/holo-drive.jpg" width="560" height="560" muted loop playsinline controls preload="metadata" aria-label="Triangular drivetrain turning on a wood floor"></video><figcaption>Driving</figcaption></figure><figure><img src="img/holo-bench.webp" width="1000" height="1144" loading="lazy" alt="The drivetrain on a desk beside a laptop"><figcaption>During the build</figcaption></figure></div></article>
 
-<article class="p r"><div class="pics"><figure class="w"><img src="img/tank-cad.webp" width="1002" height="790" loading="lazy" alt="Onshape model of the tank-drive robot with a tall frame and intake rollers"><figcaption>Competition robot in Onshape</figcaption></figure>
-<figure><video class="sq" src="img/tank-drive.mp4" poster="img/tank-drive.jpg" muted loop playsinline controls preload="metadata" aria-label="Tank drivetrain driving on a wood floor"></video><figcaption>The drivetrain running</figcaption></figure><figure><img class="sq" style="object-fit:contain" src="img/tank-base.webp" width="1200" height="674" loading="lazy" alt="CAD of a compact drivetrain with four motors and geared wheels"><figcaption>Drivetrain on its own</figcaption></figure></div>
-<div><h2>Tank drive robot</h2><p>The triangle was agile, but it struggled with pushing and defence. For the next robot I went the other way: a long rectangular chassis with traction wheels, built for strength and simple control.</p>
-<div class="ch"><div><h3>What went wrong</h3><ul><li>It drifted at high speed</li><li>The chassis rattled under load</li><li>Uneven weight hurt acceleration</li></ul></div><div><h3>What changed</h3><ul><li>Motors repositioned to balance the weight</li><li>Spacers added to reduce friction</li><li>Gussets at the high-stress points</li></ul></div></div>
-<h3>What I took from it</h3><p>A simpler drivetrain can be the more reliable one. If I built it again, I’d make it more compact, use better gear ratios, and bring back omnidirectional movement.</p>
-<p class="res">Silver medal at the TDSB VEX V5 Skills Competition.</p></div></article>
-</div></section>
+<article id="tank"><h2>Tank drive robot</h2><p class="meta">VEX V5, Bloor Collegiate. Onshape, VS Code. Silver medal, TDSB Skills Competition.</p>
+<p>Our biggest problems with the triangular robot were strength and stability, so for the next one we switched to a tank drive that could push and defend. I built a rectangular chassis in Onshape with a long wheelbase, traction wheels, and standoffs and gussets to keep the frame rigid.</p>
+<p>The first version drifted at high speed, rattled under load and had uneven weight. I moved the motors to balance it, added spacers to cut friction and put gussets where the stress was highest.</p>
+<p>It taught me that a simpler drivetrain can be the more reliable one. Looking back, I’d make it more compact, use better gear ratios and go back to omnidirectional movement.</p>
+<div class="row r3 cad"><figure><img src="img/tank-cad.webp" width="1002" height="790" loading="lazy" alt="CAD model of the tank-drive robot"><figcaption>The robot in Onshape</figcaption></figure><figure><video src="img/tank-drive.mp4" poster="img/tank-drive.jpg" width="560" height="560" muted loop playsinline controls preload="metadata" aria-label="Tank drivetrain driving on a wood floor"></video><figcaption>Driving</figcaption></figure><figure><img src="img/tank-base.webp" width="1200" height="674" loading="lazy" alt="CAD model of a drivetrain with four motors"><figcaption>Drivetrain</figcaption></figure></div></article>
 
-<section id="trains"><div class="in"><article class="p" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))"><div class="pics"><figure class="w"><img src="img/track-schematic.webp" width="856" height="481" loading="lazy" alt="Wiring schematic with one Arduino for each of three tracks"><figcaption>The three-track plan. We built two.</figcaption></figure><figure><img class="sq" src="img/track-whiteboard.webp" width="708" height="708" loading="lazy" alt="Whiteboard sketches of clip-on sensor housings with dimensions"><figcaption>Sizing the sensor housings</figcaption></figure><figure><img class="sq" src="img/track-lab.webp" width="537" height="717" loading="lazy" alt="Long workbench with model train track and a box of parts"><figcaption>Our workstation on day one</figcaption></figure></div>
-<div><h2>Train track detection system</h2><p>A class-built model railway that knows where its trains are. Infrared sensor pairs along the track tell an Arduino when a train passes, and a control-room computer shows its live position.</p>
-<h3>What I did</h3><ul><li>Designed and 3D-printed the sensor housings with classmates, sized from measured parts with room for the wires</li><li>Set up the regulated 12 V supply and checked voltage and current with the group adding potentiometers</li><li>Planned the signal cable routes to avoid crossings and open wiring</li></ul>
-<h3>What I took from it</h3><p>Every part depended on someone else’s. A millimetre of error in our printed holder would have broken another group’s wiring plan, so we had to state constraints clearly and iterate fast.</p>
-<p><a href="https://drive.google.com/file/d/1L99YBZounkodfSGgeGsoFyvG97KXu00a/view">Watch a train cross the tracks</a></p></div></article></div></section>
+<article id="trains"><h2>Train track detection system</h2><p class="meta">School group project. Arduino, Tinkercad, 3D printing.</p>
+<p>We built a model train track where an Arduino detects the train’s position using infrared transmitter and receiver pairs. The signal goes to a control room computer that shows where the train is. The plan was for three tracks, and we built two.</p>
+<p>I designed and 3D-printed the sensor holders with classmates, ran the 12 V power supply, and planned the signal cables so they wouldn’t cross or hang loose. If our holder was a millimetre off, it could ruin another group’s wiring, so we had to keep checking with each other.</p>
+<p><a href="https://drive.google.com/file/d/1L99YBZounkodfSGgeGsoFyvG97KXu00a/view">Video of a train on the track</a></p>
+<div class="row r3"><figure><img src="img/track-schematic.webp" width="856" height="481" loading="lazy" alt="Wiring schematic with one Arduino per track"><figcaption>Schematic for three tracks</figcaption></figure><figure><img src="img/track-whiteboard.webp" width="708" height="708" loading="lazy" alt="Whiteboard sketches of the sensor holders with dimensions"><figcaption>Planning the holders</figcaption></figure><figure><img src="img/track-lab.webp" width="537" height="717" loading="lazy" alt="Workbench with the track and a box of parts"><figcaption>Our workstation on day one</figcaption></figure></div></article>
 
-<style>
-#code{background:#22252a;color:#eef0f2}#code h2{margin-bottom:32px}.cs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px}.cs .shot{height:330px;overflow:hidden;background:#292c34;position:relative}.cs h3{font-size:24px;margin:18px 0 8px}.cs .shot img{height:100%;object-fit:cover;object-position:0 0}.cs .shot img+img{position:absolute;right:0;bottom:0;width:46%;height:auto;outline:6px solid #22252a}
-@media(max-width:700px){.cs{grid-template-columns:minmax(0,1fr)}.cs .shot{height:260px}}
-</style>
-<section id="code"><div class="in"><h2>Code</h2><div class="cs">
-<article><div class="shot"><img src="img/enigma-code.webp" width="638" height="560" loading="lazy" alt="Python code passing a letter through a rotor and reflector"></div><h3>Enigma machine, in Python</h3><p>A simplified version of the wartime cipher machine. Each letter goes through a rotor, bounces off a reflector and comes back. The rotor steps after every character, like the real one. It taught me to build a process in clean layers.</p></article>
-<article><div class="shot"><img src="img/calendar-code.webp" width="778" height="799" loading="lazy" alt="C code that prints a month grid"><img src="img/calendar-out.webp" width="332" height="249" loading="lazy" alt="Program output showing August 2008"></div><h3>Calendar, in C</h3><p>Give it a month and a year and it prints the calendar page. It works out the first weekday with modular arithmetic, checks the date, and lines every day up under the right column.</p></article>
-</div></div></section>
-
-<style>
-.ex{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 64px}.ex h2{margin-bottom:28px}.job{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding-block:20px;border-top:1px solid var(--line)}.job>span{color:var(--soft);font-size:15px;padding-top:2px}.job p{margin:6px 0 0}
-.sk{background:var(--y);color:var(--k);padding:clamp(22px,3vw,36px)}.sk h3:not(:first-child){margin-top:24px}.sk p{margin:4px 0 0}
-@media(max-width:860px){.ex{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.job{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="experience"><div class="in ex"><div><h2>Experience</h2>
-<div class="job"><span>Sept 2024 – June 2026</span><div><h3>Design Lead, VEX Robotics Team</h3><p>Bloor Collegiate Institute, Toronto. Led the mechanical design of competition robots in Fusion 360 and Onshape, and worked with builders and strategists to fix problems under competition deadlines.</p></div></div>
-<div class="job"><span>Sept 2025 – Jan 2026</span><div><h3>Arduino Teacher, Arduino Club</h3><p>Bloor Collegiate Institute, Toronto. Wrote and taught a hands-on beginner course in circuits, Arduino and basic C++.</p></div></div>
-<div class="job"><span>Summers 2025, 2026</span><div><h3>Tennis Instructor</h3><p>Scarborough Bluffs Tennis Club, then Doug Philpott Children’s Tennis.</p></div></div></div>
-<div class="sk"><h3>Education</h3><p>McMaster University, Hamilton. Bachelor of Engineering, Mechanical, expected June 2031.</p><h3>CAD</h3><p>Fusion 360, Onshape, Autodesk Inventor, Tinkercad</p><h3>Programming</h3><p>Python, C, C++, Java, GitHub</p><h3>Prototyping</h3><p>3D printing, hand tools, Arduino, DC motors, IR sensors, circuit design</p></div></div></section>
+<article id="code"><h2>Code</h2>
+<div class="row r2"><div><h3>Enigma machine (Python)</h3><p>A simplified version of the Enigma encryption machine. Each letter is swapped by a rotor, goes through a reflector and comes back, and the rotor shifts after every character.</p><figure><img src="img/enigma-code.webp" width="638" height="560" loading="lazy" alt="Python code for the rotor and reflector"><figcaption>Part of the encryption loop</figcaption></figure></div>
+<div><h3>Calendar (C)</h3><p>Takes a month and year and prints the calendar for it. It works out which weekday the month starts on, then lines the dates up in rows.</p><figure><img src="img/calendar-out.webp" width="332" height="249" loading="lazy" alt="Program output for August 2008"><figcaption>Output for August 2008</figcaption></figure></div></div></article>
 </main>
 
-<style>
-footer{background:var(--b);color:#fff;padding-block:clamp(48px,7vw,88px)}footer a{color:#fff;font-weight:700;overflow-wrap:anywhere}footer .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}footer p{font-size:19px;margin:0 0 10px}
-@media(max-width:700px){footer .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<footer id="contact"><div class="in"><h2>Get in touch about projects, internships or robotics</h2><div><p>Email <a href="mailto:dhar.aurgha@gmail.com">dhar.aurgha@gmail.com</a></p><p>LinkedIn <a href="https://www.linkedin.com/in/aurgha-dhar">linkedin.com/in/aurgha-dhar</a></p></div></div></footer>
+<section class="sec" id="experience"><h2>Experience and skills</h2>
+<dl><dt>Sept 2024 – June 2026</dt><dd>Design Lead, VEX Robotics Team, Bloor Collegiate</dd><dt>Sept 2025 – Jan 2026</dt><dd>Arduino Teacher, Arduino Club, Bloor Collegiate</dd><dt>June – Sept 2026</dt><dd>Tennis Instructor, Doug Philpott Children’s Tennis</dd><dt>Apr – Aug 2025</dt><dd>Tennis Instructor, Scarborough Bluffs Tennis Club</dd><dt>Education</dt><dd>Bachelor of Engineering, McMaster University, expected June 2031</dd><dt>CAD</dt><dd>Inventor, Onshape, Fusion 360, Tinkercad</dd><dt>Programming</dt><dd>Python, C, C++, Java</dd><dt>Prototyping</dt><dd>3D printing, hand tools, Arduino, circuits</dd></dl></section>
 
+<footer class="sec" id="contact"><h2>Contact</h2><p style="margin-top:12px">Email me at <a href="mailto:dhar.aurgha@gmail.com">dhar.aurgha@gmail.com</a> or find me on <a href="https://www.linkedin.com/in/aurgha-dhar">LinkedIn</a>.</p></footer>
+</div>
 <script>{
 // Gripper viewer: 24 rendered positions, open to closed
 const v=document.getElementById('gv'),r=document.getElementById('gs'),src=i=>`img/gripper-${String(i).padStart(2,'0')}.webp`,keep=[];
