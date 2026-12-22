@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurgha Dhar</title>
+<meta name="description" content="Engineering portfolio of Aurgha Dhar, first-year mechanical engineering student at McMaster University: robotic gripper, VEX drivetrains, train tracking and code.">
+<meta property="og:title" content="Aurgha Dhar, engineering portfolio">
+<meta property="og:description" content="Robotic gripper, VEX drivetrains, train tracking and code projects.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+/* Claw colours lead: yellow finger, blue finger, bare steel. Yellow field on top, white sheets, blue to close. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#16181b,#eceef0);--soft:light-dark(#50565d,#adb4bb);--line:light-dark(#d5d9dd,#363b41);--steel:light-dark(#eceef0,#1f2327);--y:#f6bd2b;--b:#1c56b0;--link:light-dark(#1c56b0,#8db8ff);--k:#16181b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4.4vw,50px)}h3{font-size:20px;line-height:1.2;letter-spacing:0}
+p{margin:0 0 14px;max-width:66ch}a{color:var(--link);text-underline-offset:3px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+img,video{display:block;width:100%;height:auto}figure{margin:0}figcaption{font-size:14px;line-height:1.4;color:var(--soft);padding-top:8px}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.hero{background:var(--y);color:var(--k)}.hero a{color:var(--k)}
+.hero nav{display:flex;flex-wrap:wrap;gap:4px 22px;padding-block:14px;font-weight:600;font-size:16px}
+.hero nav a{text-decoration:none;padding-block:9px}.hero nav a:hover{text-decoration:underline}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px 48px;align-items:end;padding-bottom:0}
+.hero h1{font-size:clamp(46px,8vw,104px);font-weight:900;line-height:.92;letter-spacing:-.03em;margin-bottom:22px}
+.hero .say{padding-bottom:clamp(28px,5vw,72px);align-self:center}.hero .say p{font-size:clamp(18px,1.8vw,21px);line-height:1.45;max-width:36ch}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.go a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--k);color:#fff!important;font-weight:700;text-decoration:none}.go a+a{background:none;color:var(--k)!important;box-shadow:inset 0 0 0 2px var(--k)}.go a:hover{background:var(--b);color:#fff!important;box-shadow:none}
+.hero{overflow:clip}.rig svg{overflow:visible;display:block;width:100%;height:auto;max-height:560px}
+.ctl{background:var(--k);color:#fff}.ctl .in{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;padding-block:12px}
+.ctl label{display:flex;align-items:center;gap:12px;flex:1 1 300px;font-size:15px;font-weight:600}.ctl input{flex:1;height:44px;accent-color:var(--y)}.ctl output{width:11ch;font-variant-numeric:tabular-nums}
+.obj{display:flex;flex-wrap:wrap;gap:6px}.obj button{font:600 15px Archivo,Arial,sans-serif;min-height:44px;padding:0 13px;border:0;background:#2e3238;color:#fff;cursor:pointer}.obj button[aria-pressed=true]{background:var(--y);color:var(--k)}
+@media(max-width:700px){.hero .top{grid-template-columns:minmax(0,1fr)}.hero .say{padding-bottom:0}.rig svg{max-height:400px}}
+</style>
+<header class="hero"><div class="in">
+<nav aria-label="Sections"><a href="#gripper">Gripper</a><a href="#drivetrains">Drivetrains</a><a href="#trains">Train tracking</a><a href="#code">Code</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<div class="top"><div class="say"><h1>Aurgha Dhar</h1>
+<p>First-year mechanical engineering student at McMaster University. I design robot mechanisms: two VEX competition drivetrains, and most recently a team gripper for a robotic arm.</p>
+<div class="go"><a href="#gripper">See the gripper</a><a href="#contact">Contact me</a></div></div>
+<div class="rig"><svg id="rig" viewBox="-84 -46 168 154" role="img" aria-label="Front view of the sliding-jaw gripper: a servo gear between two racks moves two fingers apart and together"></svg></div></div></div>
+<div class="ctl"><div class="in"><label for="ang">Servo angle<input id="ang" type="range" min="0" max="143" step="0.5" value="143"><output id="out" for="ang"></output></label><div class="obj" id="objs" role="group" aria-label="Object to grip"></div></div></div>
+</header>
+
+<main>
+<style>
+section{padding-block:clamp(48px,7vw,96px)}
+.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 48px;align-items:end;margin-bottom:36px}.head p{margin:0}
+.meta{font-size:15px;color:var(--soft);margin:12px 0 0}
+.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px}.vers figure>div{background:#fff;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}.vers figure>div{position:relative}.vers img,.vers svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px}.vers h3{margin:16px 0 6px}.vers p{margin:0;font-size:16px}
+.lean{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 48px;margin-top:56px;padding:clamp(22px,3.4vw,44px);background:var(--steel)}
+.lean h3{font-size:clamp(23px,2.6vw,31px);line-height:1.1;margin-bottom:14px}.lean p:last-child{margin:0}
+.bar{margin-bottom:22px}.bar b{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600}.bar b span{flex:none;font-size:clamp(28px,3.4vw,42px);font-weight:900;font-stretch:112%;white-space:nowrap}.bar i{display:block;height:26px;margin-top:4px;background:var(--b)}.bar.old i{background:var(--y)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;margin-top:44px}.two h3{margin-bottom:10px}
+@media(max-width:700px){.head,.lean,.two{grid-template-columns:minmax(0,1fr)}.vers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="gripper"><div class="in">
+<div class="head"><div><h2>Robotic arm gripper</h2><p class="meta">ENGINEER 1P13 team project, McMaster, fall 2026</p></div>
+<p>Our team designed an end effector for a Quanser QArm that packs warehouse orders. One servo had to pick up six very different objects: a sponge, bottle, chess rook, die, witch hat and bowl.</p></div>
+<div class="vers">
+<figure><div><svg viewBox="-60 -60 120 120" id="disc" role="img" aria-label="Redrawn sketch of a disc with three spiral slots and three pins"></svg></div><h3>Spiral disc</h3><p>One of my two concept sketches. Three pins ride in spiral slots 120° apart, so turning the disc closes all three together. It didn’t work when we tested it, so we dropped it.</p></figure>
+<figure><div><img src="img/claw-v1.webp" alt="Concept drawing of the geared four-finger claw, front and side views" width="980" height="672"></div><h3>Geared four-finger claw</h3><p>My other sketch was a geared claw. In this version a gear train drives a central rack and four fingers. After TA feedback and failed tests, we moved to something simpler.</p></figure>
+<figure><div><img src="img/claw-v3.webp" alt="Model of the final sliding-jaw claw on its perforated platform" width="655" height="1055"></div><h3>Sliding-jaw claw</h3><p>The final design. A 12-tooth gear pushes two racks in opposite directions, so both fingers slide straight sideways and the pads stay level. Rubber bands add grip.</p></figure>
+</div>
+<div class="lean"><div><h3>The fingers leaned, so the slide changed</h3><p>About 1 mm of slack in the slide let each long finger tip forward. Printing the finger and rack as one part removed a loose screw joint. Flanged bushings then cut the slack to 0.2 mm.</p><p>Figures are calculated from the slide geometry, not measured on the arm.</p></div>
+<div><div class="bar old"><b>Fingertip movement, loose slide <span>6.7 mm</span></b><i></i></div><div class="bar"><b>With flanged bushings <span>1.3 mm</span></b><i style="width:19.4%"></i></div></div></div>
+<div class="two"><div><h3>What I did</h3><ul><li>Sketched two gripper concepts: the geared claw and the spiral disc</li><li>Worked with the team from failed tests to the sliding-jaw design</li><li>Wrote the report sections on both claw designs</li></ul></div>
+<div><h3>How it runs</h3><p>The team’s Python program takes the scanned product list and runs one pick routine per object. Each routine opens the jaws, moves the arm to a set position, closes, then drops the object in the box.</p></div></div>
+</div></section>
+
+<style>
+#drivetrains{background:var(--steel)}
+.p{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;align-items:start}.p+.p{margin-top:clamp(56px,8vw,104px)}.p.r{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.p.r .pics{order:2}
+.p h2{font-size:clamp(27px,3.4vw,40px);margin-bottom:14px}.p h3{margin:24px 0 8px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pics .w{grid-column:1/-1}.pics img,.pics video{background:#fff;object-fit:cover}.pics .sq{aspect-ratio:1/1}
+.res{font-weight:700;font-size:19px;line-height:1.35;border-top:3px solid var(--b);padding-top:12px;margin-top:22px}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;font-size:16px}
+math{font-size:clamp(14px,1.55vw,18px)}.eq{overflow-x:auto;padding:4px 0 10px}
+@media(max-width:860px){.p,.p.r{grid-template-columns:minmax(0,1fr)}.p.r .pics{order:0}}
+</style>
+<section id="drivetrains"><div class="in">
+<article class="p"><div class="pics"><figure class="w"><img src="img/holo-cad.webp" width="849" height="654" alt="Onshape model of the triangular robot with its lift arm"><figcaption>Full robot in Onshape</figcaption></figure>
+<figure><video class="sq" src="img/holo-drive.mp4" poster="img/holo-drive.jpg" muted loop playsinline controls preload="metadata" aria-label="Triangular drivetrain turning on a wood floor"></video><figcaption>The drivetrain running</figcaption></figure><figure><img class="sq" src="img/holo-bench.webp" width="1000" height="1144" loading="lazy" alt="Triangular drivetrain on a desk beside a laptop"><figcaption>On the desk during the build</figcaption></figure></div>
+<div><h2>Triangular holonomic drivetrain</h2><p>My VEX V5 team’s first robot and my first major design. Three omni wheels in a triangle let it drive in any direction and turn at the same time.</p>
+<h3>The control math</h3><p>One matrix links the three motor speeds to the robot’s motion. Inverting it gives the motor speeds for any motion the driver asks for.</p>
+<div class="eq"><math display="block"><mrow><mo>[</mo><mtable><mtr><mtd><msub><mi>a</mi><mi>x</mi></msub></mtd></mtr><mtr><mtd><msub><mi>a</mi><mi>y</mi></msub></mtd></mtr><mtr><mtd><mi>ω</mi></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mi>cos</mi><msub><mi>φ</mi><mn>1</mn></msub></mtd><mtd><mi>cos</mi><msub><mi>φ</mi><mn>2</mn></msub></mtd><mtd><mi>cos</mi><msub><mi>φ</mi><mn>3</mn></msub></mtd></mtr><mtr><mtd><mi>sin</mi><msub><mi>φ</mi><mn>1</mn></msub></mtd><mtd><mi>sin</mi><msub><mi>φ</mi><mn>2</mn></msub></mtd><mtd><mi>sin</mi><msub><mi>φ</mi><mn>3</mn></msub></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>m</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd><msub><mi>m</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd><msub><mi>m</mi><mn>3</mn></msub></mtd></mtr></mtable><mo>]</mo></mrow></math></div>
+<p style="font-size:15px;color:var(--soft)">Here φ = θ + π/2 + Ω: each motor’s mounting angle θ, a quarter turn, and the robot’s heading Ω.</p>
+<div class="ch"><div><h3>What went wrong</h3><ul><li>Wheels slipped on diagonals and quick turns</li><li>Motors overheated on long runs</li><li>The frame flexed on sharp turns</li></ul></div><div><h3>What changed</h3><ul><li>Cross-bracing to stiffen the chassis</li><li>New wheel spacing for even contact</li><li>Gear ratios that balance speed and torque</li></ul></div></div>
+<p class="res">The robot reached the TDSB VEX V5 finals.</p></div></article>
+
+<article class="p r"><div class="pics"><figure class="w"><img src="img/tank-cad.webp" width="1002" height="790" loading="lazy" alt="Onshape model of the tank-drive robot with a tall frame and intake rollers"><figcaption>Competition robot in Onshape</figcaption></figure>
+<figure><video class="sq" src="img/tank-drive.mp4" poster="img/tank-drive.jpg" muted loop playsinline controls preload="metadata" aria-label="Tank drivetrain driving on a wood floor"></video><figcaption>The drivetrain running</figcaption></figure><figure><img class="sq" style="object-fit:contain" src="img/tank-base.webp" width="1200" height="674" loading="lazy" alt="CAD of a compact drivetrain with four motors and geared wheels"><figcaption>Drivetrain on its own</figcaption></figure></div>
+<div><h2>Tank drive robot</h2><p>The triangle was agile, but it struggled with pushing and defence. For the next robot I went the other way: a long rectangular chassis with traction wheels, built for strength and simple control.</p>
+<div class="ch"><div><h3>What went wrong</h3><ul><li>It drifted at high speed</li><li>The chassis rattled under load</li><li>Uneven weight hurt acceleration</li></ul></div><div><h3>What changed</h3><ul><li>Motors repositioned to balance the weight</li><li>Spacers added to reduce friction</li><li>Gussets at the high-stress points</li></ul></div></div>
+<h3>What I took from it</h3><p>A simpler drivetrain can be the more reliable one. If I built it again, I’d make it more compact, use better gear ratios, and bring back omnidirectional movement.</p>
+<p class="res">Silver medal at the TDSB VEX V5 Skills Competition.</p></div></article>
+</div></section>
+
+<section id="trains"><div class="in"><article class="p" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))"><div class="pics"><figure class="w"><img src="img/track-schematic.webp" width="856" height="481" loading="lazy" alt="Wiring schematic with one Arduino for each of three tracks"><figcaption>The three-track plan. We built two.</figcaption></figure><figure><img class="sq" src="img/track-whiteboard.webp" width="708" height="708" loading="lazy" alt="Whiteboard sketches of clip-on sensor housings with dimensions"><figcaption>Sizing the sensor housings</figcaption></figure><figure><img class="sq" src="img/track-lab.webp" width="537" height="717" loading="lazy" alt="Long workbench with model train track and a box of parts"><figcaption>Our workstation on day one</figcaption></figure></div>
+<div><h2>Train track detection system</h2><p>A class-built model railway that knows where its trains are. Infrared sensor pairs along the track tell an Arduino when a train passes, and a control-room computer shows its live position.</p>
+<h3>What I did</h3><ul><li>Designed and 3D-printed the sensor housings with classmates, sized from measured parts with room for the wires</li><li>Set up the regulated 12 V supply and checked voltage and current with the group adding potentiometers</li><li>Planned the signal cable routes to avoid crossings and open wiring</li></ul>
+<h3>What I took from it</h3><p>Every part depended on someone else’s. A millimetre of error in our printed holder would have broken another group’s wiring plan, so we had to state constraints clearly and iterate fast.</p>
+<p><a href="https://drive.google.com/file/d/1L99YBZounkodfSGgeGsoFyvG97KXu00a/view">Watch a train cross the tracks</a></p></div></article></div></section>
+
+<style>
+#code{background:#22252a;color:#eef0f2}#code h2{margin-bottom:32px}.cs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px}.cs .shot{height:330px;overflow:hidden;background:#292c34;position:relative}.cs h3{font-size:24px;margin:18px 0 8px}.cs .shot img{height:100%;object-fit:cover;object-position:0 0}.cs .shot img+img{position:absolute;right:0;bottom:0;width:46%;height:auto;outline:6px solid #22252a}
+@media(max-width:700px){.cs{grid-template-columns:minmax(0,1fr)}.cs .shot{height:260px}}
+</style>
+<section id="code"><div class="in"><h2>Code</h2><div class="cs">
+<article><div class="shot"><img src="img/enigma-code.webp" width="638" height="560" loading="lazy" alt="Python code passing a letter through a rotor and reflector"></div><h3>Enigma machine, in Python</h3><p>A simplified version of the wartime cipher machine. Each letter goes through a rotor, bounces off a reflector and comes back. The rotor steps after every character, like the real one. It taught me to build a process in clean layers.</p></article>
+<article><div class="shot"><img src="img/calendar-code.webp" width="778" height="799" loading="lazy" alt="C code that prints a month grid"><img src="img/calendar-out.webp" width="332" height="249" loading="lazy" alt="Program output showing August 2008"></div><h3>Calendar, in C</h3><p>Give it a month and a year and it prints the calendar page. It works out the first weekday with modular arithmetic, checks the date, and lines every day up under the right column.</p></article>
+</div></div></section>
+
+<style>
+.ex{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 64px}.ex h2{margin-bottom:28px}.job{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding-block:20px;border-top:1px solid var(--line)}.job>span{color:var(--soft);font-size:15px;padding-top:2px}.job p{margin:6px 0 0}
+.sk{background:var(--y);color:var(--k);padding:clamp(22px,3vw,36px)}.sk h3:not(:first-child){margin-top:24px}.sk p{margin:4px 0 0}
+@media(max-width:860px){.ex{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience"><div class="in ex"><div><h2>Experience</h2>
+<div class="job"><span>Sept 2024 – June 2026</span><div><h3>Design Lead, VEX Robotics Team</h3><p>Bloor Collegiate Institute, Toronto. Led the mechanical design of competition robots in Fusion 360 and Onshape, and worked with builders and strategists to fix problems under competition deadlines.</p></div></div>
+<div class="job"><span>Sept 2025 – Jan 2026</span><div><h3>Arduino Teacher, Arduino Club</h3><p>Bloor Collegiate Institute, Toronto. Wrote and taught a hands-on beginner course in circuits, Arduino and basic C++.</p></div></div>
+<div class="job"><span>Summers 2025, 2026</span><div><h3>Tennis Instructor</h3><p>Scarborough Bluffs Tennis Club, then Doug Philpott Children’s Tennis.</p></div></div></div>
+<div class="sk"><h3>Education</h3><p>McMaster University, Hamilton. Bachelor of Engineering, Mechanical, expected June 2031.</p><h3>CAD</h3><p>Fusion 360, Onshape, Autodesk Inventor, Tinkercad</p><h3>Programming</h3><p>Python, C, C++, Java, GitHub</p><h3>Prototyping</h3><p>3D printing, hand tools, Arduino, DC motors, IR sensors, circuit design</p></div></div></section>
+</main>
+
+<style>
+footer{background:var(--b);color:#fff;padding-block:clamp(48px,7vw,88px)}footer a{color:#fff;font-weight:700;overflow-wrap:anywhere}footer .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}footer p{font-size:19px;margin:0 0 10px}
+@media(max-width:700px){footer .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer id="contact"><div class="in"><h2>Get in touch about projects, internships or robotics</h2><div><p>Email <a href="mailto:dhar.aurgha@gmail.com">dhar.aurgha@gmail.com</a></p><p>LinkedIn <a href="https://www.linkedin.com/in/aurgha-dhar">linkedin.com/in/aurgha-dhar</a></p></div></div></footer>
+
+<script>{
+// Working drawing: 12-tooth pinion (pitch radius 12 mm) between two racks; each jaw moves 12 mm per radian.
+const $=i=>document.getElementById(i),R=12,G0=8,MAX=143,BOT=-104,RAD=Math.PI/180,PI2=2*Math.PI;
+const K='#16181b',W='#fff',B='#1c56b0',S='#aeb4ba';
+const P=(x,y)=>x.toFixed(2)+','+(-y).toFixed(2),poly=a=>'M'+a.map(p=>P(p[0],p[1])).join('L')+'Z';
+const bowl=[[0,0],[12.5,0]];for(let a=0;a<=90;a+=6)bowl.push([12.5*Math.cos(a*RAD),1.5+12.5*Math.sin(a*RAD)]);
+// [name, profile, radius where the pads touch]
+const O=[['Witch hat',[[0,0],[12.7,0],[12.7,2],[7.4,2],[0,26]],12.7],['Sponge',[[0,0],[12.5,0],[12.5,73],[0,73]],12.5],['Bottle',[[0,0],[10,0],[10.5,4],[10.5,24],[8.8,29],[6.8,35],[6.3,43],[5.5,49],[5.5,57],[0,57]],10.5],['Rook',[[0,0],[8.5,0],[8.5,2],[4.6,5],[4,12],[5,19],[8,23],[8,28],[0,28]],8.5],['Die',[[0,0],[8,0],[10.5,4],[10.5,15],[8,19],[0,19]],10.5],['Bowl',bowl,12.5]];
+let cur=0,ang=MAX;
+const stop=()=>((O[cur][2]+1.5)*2-G0)/(2*R)/RAD;
+const gear=r=>{let d='';for(let i=0;i<12;i++){const w=PI2/12,t=r+w*i+w*.25;for(const[f,q]of[[0,9.5],[.12,14],[.38,14],[.5,9.5],[1,9.5]])d+=(d?'L':'M')+P(q*Math.cos(t+f*w),q*Math.sin(t+f*w))}return d+'Z'};
+const rack=(s,dx)=>{const t=Math.tan(20*RAD),hr=PI2/4+2.5*t,ht=PI2/4-2*t,a=[[-21,22],[56,22],[56,2.5]];for(let k=8;k>=-2;k--){const c=PI2*k;a.push([c+hr,2.5],[c+ht,-2],[c-ht,-2],[c-hr,2.5])}a.push([-21,2.5]);return poly(a.map(p=>s>0?[p[0]+dx,p[1]+R]:[-p[0]+dx,-p[1]-R]))};
+const slot=(s,dx)=>{const y=s*(R+16),a=s>0?dx:dx-51;return`<line x1="${a}" x2="${a+51}" y1="${-y}" y2="${-y}" stroke="#f6bd2b" stroke-width="6" stroke-linecap="round"/>`};
+const draw=()=>{const a=Math.max(ang,stop()),d=R*a*RAD,h=G0/2+d,o=O[cur][1],T=BOT-.5,st=`stroke="${K}" stroke-width=".7" stroke-linejoin="round"`;
+let g=`<rect x="-300" y="${-T}" width="600" height="20" fill="${K}"/>`;
+g+=`<path d="${poly([...o,...o.slice().reverse().map(p=>[-p[0],p[1]])].map(p=>[p[0],T+p[1]]))}" fill="${K}"/>`;
+g+=`<path d="${rack(1,-d)}" fill="${W}" ${st}/>${slot(1,-d)}<path d="${rack(-1,d)}" fill="${B}" ${st}/>${slot(-1,d)}`;
+g+=`<path d="${gear(a*RAD)}" fill="${S}" ${st}/><circle r="4.4" fill="${K}"/><line x2="${(9*Math.sin(-a*RAD)).toFixed(2)}" y2="${(-9*Math.cos(a*RAD)).toFixed(2)}" stroke="${K}" stroke-width="1.3"/>`;
+for(const[x,y]of[[0,28],[21,28],[0,-28],[-21,-28]])g+=`<circle cx="${x}" cy="${-y}" r="4.6" fill="${S}" ${st}/><circle cx="${x}" cy="${-y}" r="1.9" fill="${K}"/>`;
+for(const s of[-1,1]){const top=s<0?34:-14.5,x=s<0?-h-17:h;g+=`<rect x="${x.toFixed(2)}" y="${-top}" width="17" height="${top-BOT}" fill="${s<0?W:B}" ${st}/><rect x="${(s<0?x+12.5:x).toFixed(2)}" y="${-top+1}" width="4.5" height="${top-BOT-2}" fill="${K}" opacity=".12"/>`;for(const y of[4,12])g+=`<rect x="${(x-1).toFixed(2)}" y="${-(BOT+y+1.4)}" width="19" height="2.8" rx="1.2" fill="#c8321f"/>`}
+$('rig').innerHTML=g;$('ang').value=a;$('out').textContent=`${a.toFixed(0)}°, ${(2*h).toFixed(0)} mm`};
+O.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=o[0];b.setAttribute('aria-pressed',i===0);b.onclick=()=>{cur=i;[...$('objs').children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));cycle()};$('objs').append(b)});
+let raf=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const halt=()=>{cancelAnimationFrame(raf);raf=0};
+function cycle(){halt();if(still){ang=0;draw();return}const t0=performance.now(),lo=stop();const f=n=>{const t=(n-t0)/1000;const e=x=>x*x*(3-2*x);ang=t<.5?MAX:t<2.3?MAX+(lo-MAX)*e((t-.5)/1.8):lo;draw();if(t<2.3)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+$('ang').addEventListener('input',e=>{halt();ang=+e.target.value;draw()});
+draw();cycle();
+// Spiral disc concept, redrawn
+let q=`<circle r="54" fill="#dfe3e6" stroke="${K}" stroke-width="1"/>`;
+for(let k=0;k<3;k++){let d='';for(let t=0;t<=1;t+=.04){const r=14+31*t,a=(k*120+t*150)*RAD;d+=(d?'L':'M')+(r*Math.cos(a)).toFixed(2)+','+(r*Math.sin(a)).toFixed(2)}q+=`<path d="${d}" fill="none" stroke="${K}" stroke-width="8.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`;const a=(k*120+75)*RAD;q+=`<circle cx="${(29.5*Math.cos(a)).toFixed(2)}" cy="${(29.5*Math.sin(a)).toFixed(2)}" r="3.4" fill="${B}"/>`}
+$('disc').innerHTML=q+`<circle r="6" fill="${K}"/>`;
+}</script>
+</body></html>
