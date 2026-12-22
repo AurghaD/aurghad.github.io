@@ -27,25 +27,26 @@ img,video{display:block;width:100%;height:auto}figure{margin:0}figcaption{font-s
 
 <style>
 .hero{background:var(--y);color:var(--k)}.hero a{color:var(--k)}
-.hero nav{display:flex;flex-wrap:wrap;gap:4px 22px;padding-block:14px;font-weight:600;font-size:16px}
+.hero nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding-block:14px;font-weight:600;font-size:16px}
+.hero nav svg{display:block;width:44px;height:44px;margin:0 6px 0 -8px}
 .hero nav a{text-decoration:none;padding-block:9px}.hero nav a:hover{text-decoration:underline}
-.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px 48px;align-items:end;padding-bottom:0}
-.hero h1{font-size:clamp(46px,8vw,104px);font-weight:900;line-height:.92;letter-spacing:-.03em;margin-bottom:22px}
-.hero .say{padding-bottom:clamp(28px,5vw,72px);align-self:center}.hero .say p{font-size:clamp(18px,1.8vw,21px);line-height:1.45;max-width:36ch}
-.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.go a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--k);color:#fff!important;font-weight:700;text-decoration:none}.go a+a{background:none;color:var(--k)!important;box-shadow:inset 0 0 0 2px var(--k)}.go a:hover{background:var(--b);color:#fff!important;box-shadow:none}
-.hero{overflow:clip}.rig svg{overflow:visible;display:block;width:100%;height:auto;max-height:560px}
-.ctl{background:var(--k);color:#fff}.ctl .in{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;padding-block:12px}
-.ctl label{display:flex;align-items:center;gap:12px;flex:1 1 300px;font-size:15px;font-weight:600}.ctl input{flex:1;height:44px;accent-color:var(--y)}.ctl output{width:11ch;font-variant-numeric:tabular-nums}
-.obj{display:flex;flex-wrap:wrap;gap:6px}.obj button{font:600 15px Archivo,Arial,sans-serif;min-height:44px;padding:0 13px;border:0;background:#2e3238;color:#fff;cursor:pointer}.obj button[aria-pressed=true]{background:var(--y);color:var(--k)}
-@media(max-width:700px){.hero .top{grid-template-columns:minmax(0,1fr)}.hero .say{padding-bottom:0}.rig svg{max-height:400px}}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 56px;align-items:center;padding-block:clamp(14px,2.5vw,36px) clamp(32px,5vw,64px)}
+.hero h1{font-size:clamp(44px,7.4vw,92px);font-weight:900;line-height:.94;letter-spacing:-.03em;margin-bottom:22px}
+.hero .say p{font-size:clamp(17px,1.55vw,19px);line-height:1.5;max-width:56ch}.hero .say p.big{font-size:clamp(20px,2.1vw,25px);line-height:1.35;font-weight:600;max-width:36ch}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.go a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--k);color:#fff!important;font-weight:700;text-decoration:none}.go a+a{background:none;color:var(--k)!important;box-shadow:inset 0 0 0 2px var(--k)}.go a:hover{background:var(--b);color:#fff!important;box-shadow:none}
+.hero figure img{max-height:600px;object-fit:contain}.hero figcaption{color:var(--k);text-align:center}
+.facts{background:var(--k);color:#fff}.facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 32px;margin:0 auto;padding-block:24px}.facts dt{font-size:14px;color:#b9bfc6}.facts dd{margin:2px 0 0;font-weight:600;line-height:1.35}
+@media(max-width:760px){.hero .top{grid-template-columns:minmax(0,1fr)}.facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}.hero figure img{max-height:420px}}
 </style>
-<header class="hero"><div class="in">
-<nav aria-label="Sections"><a href="#gripper">Gripper</a><a href="#drivetrains">Drivetrains</a><a href="#trains">Train tracking</a><a href="#code">Code</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-<div class="top"><div class="say"><h1>Aurgha Dhar</h1>
-<p>First-year mechanical engineering student at McMaster University. I design robot mechanisms: two VEX competition drivetrains, and most recently a team gripper for a robotic arm.</p>
-<div class="go"><a href="#gripper">See the gripper</a><a href="#contact">Contact me</a></div></div>
-<div class="rig"><svg id="rig" viewBox="-84 -46 168 154" role="img" aria-label="Front view of the sliding-jaw gripper: a servo gear between two racks moves two fingers apart and together"></svg></div></div></div>
-<div class="ctl"><div class="in"><label for="ang">Servo angle<input id="ang" type="range" min="0" max="143" step="0.5" value="143"><output id="out" for="ang"></output></label><div class="obj" id="objs" role="group" aria-label="Object to grip"></div></div></div>
+<header class="hero" id="about"><div class="in">
+<nav aria-label="Sections"><a href="#about" aria-label="Aurgha Dhar, top of page" style="padding:0"><svg viewBox="8 7 48 50" aria-hidden="true"><path d="M27.5 8H32v14L20.500 56H9z" fill="#16181b"/><path d="M36.500 8H32v14L43.500 56H55z" fill="#1c56b0"/><circle cx="32" cy="45" r="6.500" fill="#d63e28"/></svg></a><a href="#gripper">Gripper</a><a href="#drivetrains">Drivetrains</a><a href="#trains">Train tracking</a><a href="#code">Code</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<div class="top"><div class="say"><h1>Hi, I’m Aurgha</h1>
+<p class="big">I’m a first-year mechanical engineering student at McMaster University.</p>
+<p>At Bloor Collegiate in Toronto I spent two years as design lead of our VEX robotics team, turning strategy into drivetrains, intakes and frames that had to survive a competition. I also wrote and taught a beginner Arduino course there.</p>
+<p>The mechanical side is what I like most: modelling a part, making it, and working out why it failed. I still build with Arduino for fun. Away from the workshop, I’ve played tennis for more than ten years and I’ve coached kids at two clubs.</p>
+<div class="go"><a href="#gripper">See my projects</a><a href="#contact">Contact me</a></div></div>
+<figure><img src="img/gripper-exploded.webp" width="798" height="771" alt="Exploded view of the gripper: screws, spacers, two fingers with racks, pinion gear and mounting plate"><figcaption>My latest project: our 1P13 gripper, taken apart</figcaption></figure></div></div>
+<div class="facts"><dl class="in"><div><dt>Studying</dt><dd>Mechanical engineering, McMaster, class of 2031</dd></div><div><dt>CAD</dt><dd>Inventor, Onshape, Fusion 360</dd></div><div><dt>Making</dt><dd>3D printing, hand tools, Arduino</dd></div><div><dt>Code</dt><dd>Python, C, C++, Java</dd></div></dl></div>
 </header>
 
 <main>
@@ -53,25 +54,23 @@ img,video{display:block;width:100%;height:auto}figure{margin:0}figcaption{font-s
 section{padding-block:clamp(48px,7vw,96px)}
 .head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 48px;align-items:end;margin-bottom:36px}.head p{margin:0}
 .meta{font-size:15px;color:var(--soft);margin:12px 0 0}
-.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px}.vers figure>div{background:#fff;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}.vers figure>div{position:relative}.vers img,.vers svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px}.vers h3{margin:16px 0 6px}.vers p{margin:0;font-size:16px}
-.lean{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 48px;margin-top:56px;padding:clamp(22px,3.4vw,44px);background:var(--steel)}
-.lean h3{font-size:clamp(23px,2.6vw,31px);line-height:1.1;margin-bottom:14px}.lean p:last-child{margin:0}
-.bar{margin-bottom:22px}.bar b{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600}.bar b span{flex:none;font-size:clamp(28px,3.4vw,42px);font-weight:900;font-stretch:112%;white-space:nowrap}.bar i{display:block;height:26px;margin-top:4px;background:var(--b)}.bar.old i{background:var(--y)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;margin-top:44px}.two h3{margin-bottom:10px}
-@media(max-width:700px){.head,.lean,.two{grid-template-columns:minmax(0,1fr)}.vers{grid-template-columns:minmax(0,1fr)}}
+.grip{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px;align-items:start}.view{background:#dfe3e7;color:#16181b}.view>div{position:relative;padding:20px 20px 0}.view img{width:100%;max-height:640px;object-fit:contain}
+.view label{display:flex;align-items:center;gap:14px;padding:6px 20px 14px;font-weight:600;font-size:15px}.view input{flex:1;height:44px;accent-color:#1c56b0}
+.steps{list-style:none;padding:0;margin:0}.steps li{border-top:1px solid var(--line);margin:0;padding:18px 0}.steps li:last-child{border-bottom:1px solid var(--line)}.steps p{margin:6px 0 0}
+.det{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:center;margin-top:clamp(36px,5vw,64px)}.det h3{font-size:clamp(23px,2.6vw,31px);line-height:1.1;margin-bottom:14px}
+.side{display:grid;gap:24px;margin-top:28px}.side h3{margin-bottom:8px}
+@media(max-width:760px){.head,.grip,.det{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="gripper"><div class="in">
 <div class="head"><div><h2>Robotic arm gripper</h2><p class="meta">ENGINEER 1P13 team project, McMaster, fall 2026</p></div>
 <p>Our team designed an end effector for a Quanser QArm that packs warehouse orders. One servo had to pick up six very different objects: a sponge, bottle, chess rook, die, witch hat and bowl.</p></div>
-<div class="vers">
-<figure><div><svg viewBox="-60 -60 120 120" id="disc" role="img" aria-label="Redrawn sketch of a disc with three spiral slots and three pins"></svg></div><h3>Spiral disc</h3><p>One of my two concept sketches. Three pins ride in spiral slots 120° apart, so turning the disc closes all three together. It didn’t work when we tested it, so we dropped it.</p></figure>
-<figure><div><img src="img/claw-v1.webp" alt="Concept drawing of the geared four-finger claw, front and side views" width="980" height="672"></div><h3>Geared four-finger claw</h3><p>My other sketch was a geared claw. In this version a gear train drives a central rack and four fingers. After TA feedback and failed tests, we moved to something simpler.</p></figure>
-<figure><div><img src="img/claw-v3.webp" alt="Model of the final sliding-jaw claw on its perforated platform" width="655" height="1055"></div><h3>Sliding-jaw claw</h3><p>The final design. A 12-tooth gear pushes two racks in opposite directions, so both fingers slide straight sideways and the pads stay level. Rubber bands add grip.</p></figure>
-</div>
-<div class="lean"><div><h3>The fingers leaned, so the slide changed</h3><p>About 1 mm of slack in the slide let each long finger tip forward. Printing the finger and rack as one part removed a loose screw joint. Flanged bushings then cut the slack to 0.2 mm.</p><p>Figures are calculated from the slide geometry, not measured on the arm.</p></div>
-<div><div class="bar old"><b>Fingertip movement, loose slide <span>6.7 mm</span></b><i></i></div><div class="bar"><b>With flanged bushings <span>1.3 mm</span></b><i style="width:19.4%"></i></div></div></div>
-<div class="two"><div><h3>What I did</h3><ul><li>Sketched two gripper concepts: the geared claw and the spiral disc</li><li>Worked with the team from failed tests to the sliding-jaw design</li><li>Wrote the report sections on both claw designs</li></ul></div>
+<div class="grip"><figure><div class="view"><div><img id="gv" src="img/gripper-08.webp" width="514" height="873" alt="Our gripper on the robotic arm’s mounting plate, with two fingers driven by a gear between two racks"></div><label for="gs">Open<input id="gs" type="range" min="0" max="23" value="8" aria-label="Open and close the gripper">Closed</label></div><figcaption>Drag to move the jaws. Rendered from our final Inventor assembly, with colours added to tell the parts apart.</figcaption></figure>
+<div><ol class="steps"><li><h3>Spiral disc</h3><p>One of my two concept sketches. Three pins rode in spiral slots, so turning the disc closed them together. It didn’t work when we tested it, so we dropped it.</p></li>
+<li><h3>Geared four-finger claw</h3><p>My other sketch was a geared claw. We took a four-finger version further, then moved on after TA feedback and failed tests.</p></li>
+<li><h3>Sliding-jaw gripper</h3><p>The final design. A 12-tooth gear sits between two racks and pushes them in opposite directions, so both fingers slide straight sideways and stay parallel. A V-groove in each fingertip helps hold round objects.</p></li></ol><div class="side"><div><h3>What I did</h3><ul><li>Sketched two gripper concepts: the geared claw and the spiral disc</li><li>Worked with the team from failed tests to the sliding-jaw design</li><li>Wrote the report sections on both claw designs</li></ul></div>
 <div><h3>How it runs</h3><p>The team’s Python program takes the scanned product list and runs one pick routine per object. Each routine opens the jaws, moves the arm to a set position, closes, then drops the object in the box.</p></div></div>
+</div></div>
+<div class="det"><figure><img src="img/gripper-drive.webp" width="889" height="738" loading="lazy" alt="Close-up of the pinion gear between the two racks, with four red flanged spacers holding them to the plate"></figure><div><h3>Four small spacers keep the fingers straight</h3><p>Each finger is long, so a little slack where it mounts becomes a lot of movement at the tip. Each rack slides on two flanged spacers, shown in red. The shaft guides the slot, and the flange stops the rack tipping away from the plate.</p></div></div>
 </div></section>
 
 <style>
@@ -136,35 +135,10 @@ footer{background:var(--b);color:#fff;padding-block:clamp(48px,7vw,88px)}footer 
 <footer id="contact"><div class="in"><h2>Get in touch about projects, internships or robotics</h2><div><p>Email <a href="mailto:dhar.aurgha@gmail.com">dhar.aurgha@gmail.com</a></p><p>LinkedIn <a href="https://www.linkedin.com/in/aurgha-dhar">linkedin.com/in/aurgha-dhar</a></p></div></div></footer>
 
 <script>{
-// Working drawing: 12-tooth pinion (pitch radius 12 mm) between two racks; each jaw moves 12 mm per radian.
-const $=i=>document.getElementById(i),R=12,G0=8,MAX=143,BOT=-104,RAD=Math.PI/180,PI2=2*Math.PI;
-const K='#16181b',W='#fff',B='#1c56b0',S='#aeb4ba';
-const P=(x,y)=>x.toFixed(2)+','+(-y).toFixed(2),poly=a=>'M'+a.map(p=>P(p[0],p[1])).join('L')+'Z';
-const bowl=[[0,0],[12.5,0]];for(let a=0;a<=90;a+=6)bowl.push([12.5*Math.cos(a*RAD),1.5+12.5*Math.sin(a*RAD)]);
-// [name, profile, radius where the pads touch]
-const O=[['Witch hat',[[0,0],[12.7,0],[12.7,2],[7.4,2],[0,26]],12.7],['Sponge',[[0,0],[12.5,0],[12.5,73],[0,73]],12.5],['Bottle',[[0,0],[10,0],[10.5,4],[10.5,24],[8.8,29],[6.8,35],[6.3,43],[5.5,49],[5.5,57],[0,57]],10.5],['Rook',[[0,0],[8.5,0],[8.5,2],[4.6,5],[4,12],[5,19],[8,23],[8,28],[0,28]],8.5],['Die',[[0,0],[8,0],[10.5,4],[10.5,15],[8,19],[0,19]],10.5],['Bowl',bowl,12.5]];
-let cur=0,ang=MAX;
-const stop=()=>((O[cur][2]+1.5)*2-G0)/(2*R)/RAD;
-const gear=r=>{let d='';for(let i=0;i<12;i++){const w=PI2/12,t=r+w*i+w*.25;for(const[f,q]of[[0,9.5],[.12,14],[.38,14],[.5,9.5],[1,9.5]])d+=(d?'L':'M')+P(q*Math.cos(t+f*w),q*Math.sin(t+f*w))}return d+'Z'};
-const rack=(s,dx)=>{const t=Math.tan(20*RAD),hr=PI2/4+2.5*t,ht=PI2/4-2*t,a=[[-21,22],[56,22],[56,2.5]];for(let k=8;k>=-2;k--){const c=PI2*k;a.push([c+hr,2.5],[c+ht,-2],[c-ht,-2],[c-hr,2.5])}a.push([-21,2.5]);return poly(a.map(p=>s>0?[p[0]+dx,p[1]+R]:[-p[0]+dx,-p[1]-R]))};
-const slot=(s,dx)=>{const y=s*(R+16),a=s>0?dx:dx-51;return`<line x1="${a}" x2="${a+51}" y1="${-y}" y2="${-y}" stroke="#f6bd2b" stroke-width="6" stroke-linecap="round"/>`};
-const draw=()=>{const a=Math.max(ang,stop()),d=R*a*RAD,h=G0/2+d,o=O[cur][1],T=BOT-.5,st=`stroke="${K}" stroke-width=".7" stroke-linejoin="round"`;
-let g=`<rect x="-300" y="${-T}" width="600" height="20" fill="${K}"/>`;
-g+=`<path d="${poly([...o,...o.slice().reverse().map(p=>[-p[0],p[1]])].map(p=>[p[0],T+p[1]]))}" fill="${K}"/>`;
-g+=`<path d="${rack(1,-d)}" fill="${W}" ${st}/>${slot(1,-d)}<path d="${rack(-1,d)}" fill="${B}" ${st}/>${slot(-1,d)}`;
-g+=`<path d="${gear(a*RAD)}" fill="${S}" ${st}/><circle r="4.4" fill="${K}"/><line x2="${(9*Math.sin(-a*RAD)).toFixed(2)}" y2="${(-9*Math.cos(a*RAD)).toFixed(2)}" stroke="${K}" stroke-width="1.3"/>`;
-for(const[x,y]of[[0,28],[21,28],[0,-28],[-21,-28]])g+=`<circle cx="${x}" cy="${-y}" r="4.6" fill="${S}" ${st}/><circle cx="${x}" cy="${-y}" r="1.9" fill="${K}"/>`;
-for(const s of[-1,1]){const top=s<0?34:-14.5,x=s<0?-h-17:h;g+=`<rect x="${x.toFixed(2)}" y="${-top}" width="17" height="${top-BOT}" fill="${s<0?W:B}" ${st}/><rect x="${(s<0?x+12.5:x).toFixed(2)}" y="${-top+1}" width="4.5" height="${top-BOT-2}" fill="${K}" opacity=".12"/>`;for(const y of[4,12])g+=`<rect x="${(x-1).toFixed(2)}" y="${-(BOT+y+1.4)}" width="19" height="2.8" rx="1.2" fill="#c8321f"/>`}
-$('rig').innerHTML=g;$('ang').value=a;$('out').textContent=`${a.toFixed(0)}°, ${(2*h).toFixed(0)} mm`};
-O.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=o[0];b.setAttribute('aria-pressed',i===0);b.onclick=()=>{cur=i;[...$('objs').children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));cycle()};$('objs').append(b)});
-let raf=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const halt=()=>{cancelAnimationFrame(raf);raf=0};
-function cycle(){halt();if(still){ang=0;draw();return}const t0=performance.now(),lo=stop();const f=n=>{const t=(n-t0)/1000;const e=x=>x*x*(3-2*x);ang=t<.5?MAX:t<2.3?MAX+(lo-MAX)*e((t-.5)/1.8):lo;draw();if(t<2.3)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
-$('ang').addEventListener('input',e=>{halt();ang=+e.target.value;draw()});
-draw();cycle();
-// Spiral disc concept, redrawn
-let q=`<circle r="54" fill="#dfe3e6" stroke="${K}" stroke-width="1"/>`;
-for(let k=0;k<3;k++){let d='';for(let t=0;t<=1;t+=.04){const r=14+31*t,a=(k*120+t*150)*RAD;d+=(d?'L':'M')+(r*Math.cos(a)).toFixed(2)+','+(r*Math.sin(a)).toFixed(2)}q+=`<path d="${d}" fill="none" stroke="${K}" stroke-width="8.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`;const a=(k*120+75)*RAD;q+=`<circle cx="${(29.5*Math.cos(a)).toFixed(2)}" cy="${(29.5*Math.sin(a)).toFixed(2)}" r="3.4" fill="${B}"/>`}
-$('disc').innerHTML=q+`<circle r="6" fill="${K}"/>`;
+// Gripper viewer: 24 rendered positions, open to closed
+const v=document.getElementById('gv'),r=document.getElementById('gs'),src=i=>`img/gripper-${String(i).padStart(2,'0')}.webp`,keep=[];
+const load=()=>{for(let i=0;i<24;i++){const m=new Image;m.src=src(i);keep.push(m)}};
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){load();o.disconnect()}},{rootMargin:'600px'}).observe(v);
+r.addEventListener('input',()=>{v.src=src(+r.value)});
 }</script>
 </body></html>
