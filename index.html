@@ -26,6 +26,7 @@ article,.sec{border-top:1px solid var(--line);padding-block:44px 52px}
 .row{display:grid;gap:20px;align-items:start;margin-top:24px}.r2{grid-template-columns:repeat(2,minmax(0,1fr))}.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cad img{background:#fff}:root .cad{--b:1px solid var(--line)}.cad img{border:var(--b)}
 .side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px 48px;align-items:start}
+.code{gap:36px 40px}.code h3{margin-bottom:6px}pre{margin:0;padding:14px 16px;overflow-x:auto;background:light-dark(#f2f3f4,#212427);font:13.5px/1.55 ui-monospace,Consolas,Menlo,monospace}
 .view label{display:flex;align-items:center;gap:12px;font-size:15px}.view input{flex:1;height:44px;accent-color:var(--link)}
 .eq{overflow-x:auto;padding:4px 0 14px}.eq math{display:inline-block}
 dl{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px 24px;margin:20px 0 0}dt{color:var(--soft)}dd{margin:0}
@@ -71,9 +72,36 @@ dl{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px 24px;margin:2
 <p><a href="https://drive.google.com/file/d/1L99YBZounkodfSGgeGsoFyvG97KXu00a/view">Video of a train on the track</a></p>
 <div class="row r3"><figure><img src="img/track-schematic.webp" width="856" height="481" loading="lazy" alt="Wiring schematic with one Arduino per track"><figcaption>Schematic for three tracks</figcaption></figure><figure><img src="img/track-whiteboard.webp" width="708" height="708" loading="lazy" alt="Whiteboard sketches of the sensor holders with dimensions"><figcaption>Planning the holders</figcaption></figure><figure><img src="img/track-lab.webp" width="537" height="717" loading="lazy" alt="Workbench with the track and a box of parts"><figcaption>Our workstation on day one</figcaption></figure></div></article>
 
-<article id="code"><h2>Code</h2>
-<div class="row r2"><div><h3>Enigma machine (Python)</h3><p>A simplified version of the Enigma encryption machine. Each letter is swapped by a rotor, goes through a reflector and comes back, and the rotor shifts after every character.</p><figure><img src="img/enigma-code.webp" width="638" height="560" loading="lazy" alt="Python code for the rotor and reflector"><figcaption>Part of the encryption loop</figcaption></figure></div>
-<div><h3>Calendar (C)</h3><p>Takes a month and year and prints the calendar for it. It works out which weekday the month starts on, then lines the dates up in rows.</p><figure><img src="img/calendar-out.webp" width="332" height="249" loading="lazy" alt="Program output for August 2008"><figcaption>Output for August 2008</figcaption></figure></div></div></article>
+<article id="code"><h2>Code</h2><p class="meta">Python assignments from ENGINEER 1P13, fall 2026.</p>
+<div class="row r2 code">
+<div><h3>Treasure Dive</h3><p>A two-player hiding game made with Turtle graphics. One player hides a treasure chest and the other gets four sonar guesses to find it. Each guess shows its distance and score, and the closer it is, the more it’s worth.</p><img src="img/treasure-dive.webp" width="688" height="470" loading="lazy" alt="Underwater game screen with four sonar guesses and the revealed treasure chest"></div>
+<div><h3>Moon base heist</h3><p>A text adventure with four scenes: get in, search a room, crack the vault code and escape. Risky choices raise suspicion, which means fewer tries at the code and a harder escape.</p><pre style="white-space:pre-wrap">You reach the vault door. The keypad blinks at you.
+You have time for 5 attempts.
+Enter your guess for attempt 1: 363
+Attempt 1: Guess = 363, incorrect
+Enter your guess for attempt 2: 333
+Attempt 2: Guess = 333, incorrect
+Enter your guess for attempt 3: 343
+Attempt 3: Guess = 343, correct
+The vault hisses open and you stuff your bag with moon gold!
+Suspicion: 7</pre></div>
+<div><h3>Mancala</h3><p>The rules engine for Mancala, for any number of wells per side. It loads a board from a file and rejects invalid ones, then handles moves, captures, extra turns and scoring.</p><pre>     4    4    4    4    4    4
+0                                  0
+     4    4    4    4    4    4
+
+Player 1 plays well 4:
+
+     5    5    5    0    4    4
+1                                  0
+     4    4    4    4    4    4</pre></div>
+<div><h3>P13kemon</h3><p>A small monster-battling game. You move around a 5×5 field and fight the three creatures on it. It’s built with classes, and the game logic is kept separate from the text interface.</p><pre>🌿🌿🌿🌿🐯
+🌿🌿🌿🌿🌿
+🌿🌿🦊🌿🐼
+🌿🌿🌿🌿🌿
+🐸🌿🌿🌿🌿
+🦊Rusty: Attack=150, Defense=100, HP=100.
+(u)p, (d)own, (l)eft, or (r)ight?</pre></div>
+</div></article>
 </main>
 
 <section class="sec" id="experience"><h2>Experience and skills</h2>
